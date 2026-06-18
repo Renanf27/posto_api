@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: Renan27
+  host: localhost
+
+development:
+  <<: *default
+  database: posto_api_development
+
+test:
+  <<: *default
+  database: posto_api_test
+
+production:
+  <<: *default
+  database: posto_api_production
+  username: postgres
+  password: Renan27
+  host: localhost
